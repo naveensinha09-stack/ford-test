@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Setter
 @Getter
 @Entity
@@ -14,12 +16,12 @@ public class Agreement {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
-    private Float balance;
+    private BigDecimal balance;
     public Float interestRate;
 
     public Agreement() {}
 
-    public Agreement(Long id, User user, Float balance, Float interestRate) {
+    public Agreement(Long id, User user, BigDecimal balance, Float interestRate) {
         this.id = id;
         this.user = user;
         this.balance = balance;

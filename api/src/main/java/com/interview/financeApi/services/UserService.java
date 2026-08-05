@@ -20,10 +20,6 @@ public class UserService {
         return userRepository.findAll();
     }
 
-    public List<User> getUserData() {
-        return userRepository.findAll();
-    }
-
     public User findById(Long id) {
         validateId(id);
         return userRepository.findById(id).orElse(null);

@@ -6,6 +6,7 @@ import com.interview.financeApi.repositories.AgreementRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -24,14 +25,14 @@ public class AgreementService {
 
     public AgreementSummary getAgreementSummary(Long userId) {
         List<Agreement> agreements = agreementRepository.findByUser_Id(userId);
-        float totalBalance = 0f;
+        BigDecimal totalBalance = BigDecimal.ZERO;
         float totalInterestRate = 0f;
         for (Agreement agreement : agreements) {
-            totalBalance += agreement.getBalance();
+            totalBalance = totalBalance.add(agreement.getBalance());
             totalInterestRate += agreement.getInterestRate();
         }
         float averageInterestRate = agreements.isEmpty() ? 0f : totalInterestRate / agreements.size();
-        return new AgreementSummary(agreements.size(), totalBalance, averageInterestRate);
+        return new AgreementSummary(agreements.size(), totalBalance, BigDecimal.valueOf(averageInterestRate));
     }
 
     private void validateId(Long id) {
