@@ -29,6 +29,10 @@ public class UserService {
         return userRepository.findById(id).orElse(null);
     }
 
+    public User save(User user) {
+        return userRepository.save(user);
+    }
+
     private void validateId(Long id) {
         if (id == null || id <= 0) {
             throw new IllegalArgumentException("Invalid ID provided");

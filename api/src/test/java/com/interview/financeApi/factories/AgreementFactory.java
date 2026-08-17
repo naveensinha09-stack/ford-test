@@ -30,7 +30,7 @@ public class AgreementFactory {
 
     public List<Agreement> createAgreements(Integer numberOfAgreements, @Nullable User user) {
         List<Agreement> agreements = new ArrayList<>();
-        if (user != null) {
+        if (user == null) {
             user = userFactory.createUser();
         }
         Long nextId = 1L;
