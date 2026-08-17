@@ -13,14 +13,14 @@ import java.util.Random;
 @Service
 @NoArgsConstructor
 public class UserFactory {
-    public User createUser(@Nullable Long id, @Nullable String firstName, @Nullable String lastName) {
+    public User createUser(@Nullable Long id, @Nullable String name, @Nullable String email) {
         return new User(id == null ? 1L : id,
-                firstName == null ? "Stan" : firstName,
-                lastName == null ? "Smith" : lastName);
+                name == null ? "Stan Smith" : name,
+                email == null ? "stan.smith@ford.com" : email);
     }
 
     public User createUser() {
-        return new User(1L, "Stan", "Smith");
+        return new User(1L, "Stan Smith", "stan.smith@ford.com");
     }
 
     public List<User> createUsers(Integer numberRequired) {

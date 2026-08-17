@@ -3,7 +3,7 @@ import {AccountDetails, AccountOverview} from "../../types/accounts.ts";
 
 export class AccountClient {
     static loadAccountListForUser = (): Promise<AccountOverview[] | null> => {
-        return BaseClient.authenticatedRequest(`/agreements`)
+        return BaseClient.authenticatedRequest(`/users/agreements`)
             .then(res => {
                 if (!res) return null;
                 if (res.ok) {
@@ -33,7 +33,7 @@ export class AccountClient {
     }
 
     static updatePaymentDate = (agreementId: string, newPaymentDate: number): any => {
-        BaseClient.authenticatedRequest(`/agreements/${agreementId}/payment-date`, {
+        return BaseClient.authenticatedRequest(`/agreements/${agreementId}/payment-date`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'
