@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -15,16 +16,17 @@ import static com.interview.financeApi.utils.AppConstants.X_USER_ID;
 
 @RestController
 @AllArgsConstructor
+@RequestMapping("/users/agreements")
 public class AgreementController {
     private final AgreementService agreementService;
 
-    @GetMapping("/users/agreements")
+    @GetMapping
     public ResponseEntity<List<Agreement>> loadAccount(@RequestHeader(name = X_USER_ID) Long userId) {
         List<Agreement> financeAccount = agreementService.findByUserId(userId);
         return ResponseEntity.ok().body(financeAccount);
     }
 
-    @GetMapping("/users/agreements/summary")
+    @GetMapping("/summary")
     public ResponseEntity<AgreementSummary> getAgreementSummary(@RequestHeader(name = X_USER_ID) Long userId) {
         AgreementSummary summary = agreementService.getAgreementSummary(userId);
         return ResponseEntity.ok().body(summary);

@@ -1,0 +1,12 @@
+# Node dependencies
+node_modules/
+ui/node_modules/
+
+
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log

@@ -26,7 +26,7 @@ public class UserController {
 
     @GetMapping("/users")
     public ResponseEntity<List<User>> listUsers() {
-        List<User> users = userService.getUserData();
+        List<User> users = userService.findAll();
         return ResponseEntity.ok().body(users);
     }
 

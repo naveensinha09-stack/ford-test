@@ -2,7 +2,8 @@ package com.interview.financeApi.factories;
 
 import com.interview.financeApi.models.Agreement;
 import com.interview.financeApi.models.User;
-import lombok.AllArgsConstructor;
+
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
@@ -12,7 +13,7 @@ import java.util.List;
 import java.util.Random;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class AgreementFactory {
 
     @Autowired
@@ -30,7 +31,7 @@ public class AgreementFactory {
 
     public List<Agreement> createAgreements(Integer numberOfAgreements, @Nullable User user) {
         List<Agreement> agreements = new ArrayList<>();
-        if (user != null) {
+        if (user == null) {
             user = userFactory.createUser();
         }
         Long nextId = 1L;

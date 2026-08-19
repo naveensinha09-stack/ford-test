@@ -1,6 +1,7 @@
 package com.interview.financeApi.factories;
 
 import com.interview.financeApi.models.User;
+import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
@@ -11,7 +12,7 @@ import java.util.List;
 import java.util.Random;
 
 @Service
-@NoArgsConstructor
+@AllArgsConstructor
 public class UserFactory {
     public User createUser(@Nullable Long id, @Nullable String firstName, @Nullable String lastName) {
         return new User(id == null ? 1L : id,
